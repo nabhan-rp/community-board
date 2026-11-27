@@ -1,0 +1,43 @@
+{
+  "name": "community-board",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2025-06-20",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "vars": {
+    "RP_NAME": "Community Board",
+    "RP_SUBTITLE": "An opensource-friendly forum",
+    "R2_PUBLIC_URL": "/r2",
+    "REGISTER_ENABLED": true
+  },
+  "assets": {
+    "directory": "./ui/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/r2/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "community-db",
+      "database_id": "afc206e4-ed77-4abe-91c1-26b2e576aece",
+      "migrations_dir": "worker/migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "KV_SESSIONS",
+      "id": "74eee4fe316c4efeb689ff846f9866ed"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "R2_BUCKET",
+      "bucket_name": "community-assets","preview_bucket_name": "community-assets"
+    }
+  ],
+  "dev": {
+    "port": 8787
+  }
+}
